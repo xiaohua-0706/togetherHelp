@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "收藏帮手",
+  "usingComponents": { "rating-star": "/components/RatingStar/RatingStar" }
+}

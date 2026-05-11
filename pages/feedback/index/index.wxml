@@ -1,0 +1,35 @@
+<view class="page-shell feedback-page">
+  <view class="feedback-hero">
+    <text class="feedback-title">意见反馈</text>
+    <text class="feedback-subtitle">告诉我们你的问题或建议，平台会尽快处理</text>
+  </view>
+
+  <view class="section-card fb-section">
+    <text class="fb-label">问题类型</text>
+    <view class="fb-types">
+      <text class="fb-type {{selectedType === item ? 'fb-type-active' : ''}}" wx:for="{{issueTypes}}" wx:key="*this" bindtap="onTypeSelect" data-type="{{item}}">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section-card fb-section">
+    <text class="fb-label">详细描述</text>
+    <textarea class="fb-textarea" placeholder="请描述具体问题、发生时间或期望优化点..." value="{{content}}" bindinput="onInputChange" maxlength="500" />
+    <text class="fb-count">{{content.length}}/500</text>
+  </view>
+
+  <view class="section-card fb-section">
+    <text class="fb-label">上传截图（选填）</text>
+    <view class="fb-images">
+      <view class="fb-image-item" wx:for="{{images}}" wx:key="*this">
+        <image class="fb-img" src="{{item}}" mode="aspectFill"></image>
+        <view class="fb-img-remove" catchtap="onRemoveImage" data-index="{{index}}">✕</view>
+      </view>
+      <view class="fb-add" wx:if="{{images.length < maxImages}}" bindtap="onChooseImage">
+        <text class="fb-add-icon">+</text>
+        <text class="fb-add-text">添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fb-submit" bindtap="onSubmit">提交反馈</view>
+</view>

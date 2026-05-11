@@ -1,0 +1,67 @@
+<view class="page-shell member-page">
+  <view class="member-hero">
+    <view class="member-hero-top">
+      <view class="member-status">{{currentPlan.status}}</view>
+      <text class="member-right-link" bindtap="onViewRights">权益说明</text>
+    </view>
+    <view class="member-hero-main">
+      <view>
+        <text class="member-hero-title">{{currentPlan.name}}</text>
+        <text class="member-hero-expire">有效期至 {{currentPlan.expireAt}}</text>
+        <text class="member-hero-desc">{{currentPlan.desc}}</text>
+      </view>
+      <view class="member-crown">👑</view>
+    </view>
+  </view>
+
+  <view class="section-card benefits-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">会员权益</text>
+        <text class="section-subtitle">围绕预约效率与售后体验做了增强</text>
+      </view>
+    </view>
+    <view class="benefit-grid">
+      <view class="benefit-item" wx:for="{{benefits}}" wx:key="id">
+        <view class="benefit-icon">{{item.icon}}</view>
+        <text class="benefit-title">{{item.title}}</text>
+        <text class="benefit-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card plans-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">套餐选择</text>
+        <text class="section-subtitle">根据使用频率选择更合适的方案</text>
+      </view>
+    </view>
+    <view class="plan-list">
+      <view class="plan-item {{selectedPlanId === item.id ? 'plan-item-active' : ''}}" wx:for="{{planList}}" wx:key="id" bindtap="onPlanSelect" data-id="{{item.id}}">
+        <view class="plan-head">
+          <view>
+            <text class="plan-name">{{item.name}}</text>
+            <text class="plan-desc">{{item.desc}}</text>
+          </view>
+          <view class="plan-price-wrap">
+            <text class="plan-price">¥{{item.price}}</text>
+            <text class="plan-unit">{{item.unit}}</text>
+          </view>
+        </view>
+        <view class="plan-tags">
+          <text class="plan-tag" wx:if="{{item.recommended}}">推荐</text>
+          <text class="plan-check {{selectedPlanId === item.id ? 'plan-check-active' : ''}}">{{selectedPlanId === item.id ? '已选' : '选择'}}</text>
+        </view>
+        <view class="plan-features">
+          <text class="plan-feature" wx:for="{{item.features}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="member-actions safe-bottom">
+    <view class="pill-btn btn-outline member-action-secondary" bindtap="onViewRights">查看权益说明</view>
+    <view class="pill-btn btn-primary member-action-primary" bindtap="onRenew">立即开通</view>
+  </view>
+</view>

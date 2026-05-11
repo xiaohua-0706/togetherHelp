@@ -1,0 +1,88 @@
+.address-page {
+  gap: 18rpx;
+  padding-bottom: 120rpx;
+}
+
+.address-hero {
+  padding: 8rpx 8rpx 10rpx;
+}
+
+.address-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.address-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #73819c;
+}
+
+.address-item {
+  padding: 24rpx;
+}
+
+.address-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.address-label {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.address-default {
+  align-self: flex-start;
+  padding: 0 14rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  border-radius: 14rpx;
+  background: rgba(63, 120, 255, 0.1);
+  color: #3f78ff;
+  font-size: 22rpx;
+}
+
+.address-detail {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #6f7d98;
+}
+
+.address-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid rgba(208, 221, 248, 0.8);
+}
+
+.address-action { font-size: 24rpx; color: #3f78ff; }
+.address-del { color: #ff6b76; }
+
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+}
+
+.empty-icon { font-size: 64rpx; }
+.empty-text { display: block; margin-top: 16rpx; font-size: 28rpx; color: #8d9ab3; }
+
+.add-btn {
+  height: 84rpx;
+  border-radius: 24rpx;
+  border: 1rpx dashed rgba(63, 120, 255, 0.36);
+  color: #3f78ff;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 84rpx;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.78);
+}

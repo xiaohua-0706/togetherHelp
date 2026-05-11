@@ -1,0 +1,257 @@
+.member-page {
+  gap: 24rpx;
+  padding-bottom: 180rpx;
+}
+
+.member-hero {
+  padding: 30rpx;
+  border-radius: 30rpx;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.26), transparent 28%),
+    linear-gradient(135deg, #7aa7ff 0%, #5e8fff 48%, #3f70ff 100%);
+  box-shadow: 0 18rpx 38rpx rgba(63, 120, 255, 0.22);
+}
+
+.member-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.member-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14rpx;
+  height: 42rpx;
+  border-radius: 14rpx;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.member-right-link {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.member-hero-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.member-hero-title,
+.member-hero-expire,
+.member-hero-desc {
+  display: block;
+  color: #ffffff;
+}
+
+.member-hero-title {
+  font-size: 62rpx;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.member-hero-expire {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.member-hero-desc {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+.member-crown {
+  width: 148rpx;
+  height: 148rpx;
+  border-radius: 40rpx;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 76rpx;
+}
+
+.benefits-card,
+.plans-card {
+  padding: 26rpx;
+}
+
+.benefit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+}
+
+.benefit-item {
+  width: calc(50% - 9rpx);
+  min-height: 200rpx;
+  padding: 24rpx 22rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(180deg, #f9fbff 0%, #f4f8ff 100%);
+}
+
+.benefit-icon {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 22rpx;
+  background: rgba(63, 120, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+}
+
+.benefit-title {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.benefit-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.55;
+  color: #7d8aa6;
+}
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.plan-item {
+  padding: 24rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(208, 221, 248, 0.8);
+  background: #ffffff;
+}
+
+.plan-item-active {
+  border-color: rgba(63, 120, 255, 0.5);
+  background: linear-gradient(180deg, rgba(63, 120, 255, 0.08) 0%, rgba(63, 120, 255, 0.02) 100%);
+  box-shadow: inset 0 0 0 2rpx rgba(63, 120, 255, 0.16);
+}
+
+.plan-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.plan-name,
+.plan-desc,
+.plan-price,
+.plan-unit {
+  display: block;
+}
+
+.plan-name {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.plan-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7d8aa6;
+  line-height: 1.55;
+}
+
+.plan-price-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 6rpx;
+}
+
+.plan-price {
+  font-size: 54rpx;
+  line-height: 1;
+  font-weight: 700;
+  color: #2f64f4;
+}
+
+.plan-unit {
+  font-size: 26rpx;
+  color: #6d7a96;
+  margin-bottom: 8rpx;
+}
+
+.plan-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.plan-tag,
+.plan-check {
+  padding: 0 14rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  border-radius: 14rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.plan-tag {
+  background: rgba(63, 120, 255, 0.12);
+  color: #3f78ff;
+}
+
+.plan-check {
+  background: rgba(24, 33, 61, 0.06);
+  color: #5f6f8f;
+}
+
+.plan-check-active {
+  background: rgba(63, 120, 255, 0.12);
+  color: #3f78ff;
+}
+
+.plan-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.plan-feature {
+  padding: 0 14rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  border-radius: 14rpx;
+  background: rgba(63, 120, 255, 0.08);
+  color: #4f6080;
+  font-size: 22rpx;
+}
+
+.member-actions {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 24rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.member-action-secondary {
+  flex: 1;
+}
+
+.member-action-primary {
+  flex: 1.2;
+}

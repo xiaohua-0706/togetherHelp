@@ -1,0 +1,124 @@
+.feedback-page {
+  gap: 18rpx;
+}
+
+.feedback-hero {
+  padding: 8rpx 8rpx 10rpx;
+}
+
+.feedback-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.feedback-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #73819c;
+}
+
+.fb-section {
+  padding: 26rpx;
+}
+
+.fb-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #18213d;
+  margin-bottom: 16rpx;
+}
+
+.fb-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.fb-type {
+  padding: 0 16rpx;
+  height: 46rpx;
+  line-height: 46rpx;
+  border-radius: 16rpx;
+  background: rgba(63, 120, 255, 0.08);
+  color: #5f6f8f;
+  font-size: 22rpx;
+}
+
+.fb-type-active {
+  background: rgba(63, 120, 255, 0.14);
+  color: #3f78ff;
+}
+
+.fb-textarea {
+  width: 100%;
+  min-height: 220rpx;
+  font-size: 28rpx;
+  color: #18213d;
+  box-sizing: border-box;
+}
+
+.fb-count {
+  display: block;
+  margin-top: 10rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #9ca8c0;
+}
+
+.fb-images { display: flex; gap: 16rpx; flex-wrap: wrap; }
+
+.fb-image-item {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 20rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.fb-img { width: 100%; height: 100%; }
+
+.fb-img-remove {
+  position: absolute;
+  top: 6rpx;
+  right: 6rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  background: rgba(24, 33, 61, 0.5);
+  color: #ffffff;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fb-add {
+  width: 160rpx;
+  height: 160rpx;
+  border: 2rpx dashed rgba(63, 120, 255, 0.28);
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.fb-add-icon { font-size: 42rpx; color: #7d8aa6; }
+.fb-add-text { font-size: 22rpx; color: #7d8aa6; }
+
+.fb-submit {
+  height: 88rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #4b85ff 0%, #2f64f4 100%);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 88rpx;
+  text-align: center;
+  box-shadow: 0 14rpx 30rpx rgba(63, 120, 255, 0.22);
+}

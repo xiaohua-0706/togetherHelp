@@ -1,0 +1,85 @@
+<view class="page-shell provider-page">
+  <view class="provider-hero">
+    <view class="provider-hero-top">
+      <view class="hero-action" bindtap="onToggleFavorite">{{isFavorited ? '已收藏' : '收藏'}}</view>
+      <view class="hero-action hero-action-ghost" bindtap="onReport">更多</view>
+    </view>
+
+    <view class="provider-profile">
+      <image class="provider-big-avatar" src="{{provider.avatar}}" mode="aspectFill"></image>
+      <view class="provider-profile-main">
+        <view class="provider-name-row">
+          <text class="provider-big-name">{{provider.nickname}}</text>
+          <text class="provider-badge" wx:if="{{provider.qualified}}">已认证</text>
+        </view>
+        <view class="provider-rating-row">
+          <rating-star score="{{provider.rating}}" size="{{24}}"></rating-star>
+          <text class="provider-rating-num">{{provider.rating}} 分</text>
+        </view>
+        <view class="provider-meta">
+          <text class="provider-meta-item">距离 {{provider.distance}}</text>
+          <text class="provider-meta-item">累计 {{provider.orderCount}} 单</text>
+          <text class="provider-meta-item">响应率 {{provider.responseRate}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card service-section">
+    <view class="section-head">
+      <view>
+        <text class="section-title">提供服务</text>
+        <text class="section-subtitle">适合家庭高频复购的上门服务场景</text>
+      </view>
+    </view>
+    <view class="service-tags">
+      <view class="service-tag-item" wx:for="{{provider.serviceTags}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="price-list" wx:if="{{provider.prices && provider.prices.length > 0}}">
+      <view class="price-item" wx:for="{{provider.prices}}" wx:key="label">
+        <text class="price-label">{{item.label}}</text>
+        <view class="price-main">
+          <text class="price-value">¥{{item.price}}</text>
+          <text class="price-unit">/{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card intro-section" wx:if="{{provider.intro}}">
+    <text class="section-title">服务简介</text>
+    <text class="intro-text">{{provider.intro}}</text>
+  </view>
+
+  <view class="section-card review-section">
+    <view class="section-header">
+      <view>
+        <text class="section-title">用户评价</text>
+        <text class="section-subtitle">共 {{reviewTotal}} 条评价</text>
+      </view>
+      <text class="sort-btn" bindtap="onSortChange">{{reviewSort === 'latest' ? '最新优先' : '高分优先'}}</text>
+    </view>
+
+    <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+      <view class="review-header">
+        <image class="review-avatar" src="{{item.userAvatar}}" mode="aspectFill"></image>
+        <view class="review-main">
+          <view class="review-top-row">
+            <text class="review-name">{{item.userName}}</text>
+            <text class="review-time">{{item.time}}</text>
+          </view>
+          <rating-star score="{{item.score}}" size="{{20}}"></rating-star>
+        </view>
+      </view>
+      <text class="review-content">{{item.content}}</text>
+    </view>
+
+    <view class="review-bottom">
+      <text class="view-all" wx:if="{{reviewTotal > 3}}" bindtap="onViewAllReviews">查看全部评价 ›</text>
+    </view>
+  </view>
+
+  <view class="book-btn-wrap safe-bottom">
+    <view class="book-btn" bindtap="onBookProvider">预约此帮手</view>
+  </view>
+</view>

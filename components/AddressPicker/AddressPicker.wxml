@@ -1,0 +1,25 @@
+<view class="address-picker">
+  <view class="picker-trigger" bindtap="onTrigger">
+    <text class="picker-icon">📍</text>
+    <view class="picker-info" wx:if="{{currentAddress}}">
+      <text class="picker-main">{{currentAddress.area}}·{{currentAddress.community}}</text>
+      <text class="picker-detail">{{currentAddress.detail}}</text>
+    </view>
+    <text class="picker-placeholder" wx:else>请选择地址</text>
+    <text class="picker-arrow">▼</text>
+  </view>
+  <view class="picker-modal" wx:if="{{visible}}" catchtap="onClose">
+    <view class="picker-content" catchtap="">
+      <view class="picker-header">
+        <text class="picker-title">选择地址</text>
+        <text class="picker-close" bindtap="onClose">✕</text>
+      </view>
+      <view class="address-list">
+        <view class="address-item {{selectedId === item.id ? 'address-active' : ''}}" wx:for="{{list}}" wx:key="id" bindtap="onSelect" data-id="{{item.id}}">
+          <text class="address-main">{{item.area}}·{{item.community}}</text>
+          <text class="address-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

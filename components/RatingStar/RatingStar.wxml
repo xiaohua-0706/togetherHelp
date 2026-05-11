@@ -1,0 +1,3 @@
+<view class="rating-star" style="font-size: {{size}}rpx;">
+  <text class="star {{index < fullStars ? 'star-full' : index < score ? 'star-half' : 'star-empty'}}" wx:for="{{5}}" wx:key="index" wx:for-index="index">{{index < fullStars ? '★' : index < score ? '★' : '☆'}}</text>
+</view>

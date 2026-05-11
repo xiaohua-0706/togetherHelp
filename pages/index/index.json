@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "上门帮",
+  "usingComponents": {
+    "rating-star": "/components/RatingStar/RatingStar",
+    "status-tag": "/components/StatusTag/StatusTag"
+  }
+}

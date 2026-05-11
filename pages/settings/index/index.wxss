@@ -1,0 +1,73 @@
+.settings-page {
+  gap: 18rpx;
+}
+
+.settings-hero {
+  padding: 8rpx 8rpx 10rpx;
+}
+
+.settings-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.settings-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #73819c;
+}
+
+.settings-group {
+  padding: 0 26rpx;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  min-height: 108rpx;
+  border-top: 1rpx solid rgba(208, 221, 248, 0.8);
+}
+
+.settings-item:first-child { border-top: none; }
+
+.settings-label,
+.settings-desc {
+  display: block;
+}
+
+.settings-label {
+  font-size: 30rpx;
+  color: #18213d;
+  font-weight: 600;
+}
+
+.settings-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #7b87a3;
+}
+
+.settings-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.settings-value { font-size: 24rpx; color: #8d9ab3; }
+.settings-arrow { font-size: 30rpx; color: #a3aec5; }
+
+.logout-btn {
+  height: 88rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 107, 118, 0.12);
+  color: #ff6b76;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 88rpx;
+  text-align: center;
+}

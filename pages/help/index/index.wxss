@@ -1,0 +1,85 @@
+.help-page {
+  gap: 18rpx;
+}
+
+.help-hero {
+  padding: 8rpx 8rpx 10rpx;
+}
+
+.help-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.help-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #73819c;
+}
+
+.hotline-card,
+.faq-card {
+  padding: 26rpx;
+}
+
+.hotline-card {
+  background: linear-gradient(135deg, #5d95ff 0%, #3c74ff 52%, #2f64f4 100%);
+  box-shadow: 0 18rpx 36rpx rgba(63, 120, 255, 0.2);
+}
+
+.hotline-title,
+.hotline-desc,
+.hotline-phone {
+  display: block;
+  color: #ffffff;
+}
+
+.hotline-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.hotline-desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.hotline-phone {
+  margin-top: 20rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.faq-q-text {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #18213d;
+  line-height: 1.55;
+}
+
+.faq-arrow {
+  font-size: 28rpx;
+  color: #3f78ff;
+}
+
+.faq-a {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid rgba(208, 221, 248, 0.8);
+  font-size: 26rpx;
+  color: #5f6f8f;
+  line-height: 1.7;
+}

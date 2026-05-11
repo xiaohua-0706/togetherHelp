@@ -1,0 +1,86 @@
+<view class="page-shell profile-page">
+  <view class="profile-header section-card">
+    <image class="profile-avatar" src="{{userInfo.avatar || '/images/default_avatar.png'}}" mode="aspectFill"></image>
+    <view class="profile-main">
+      <view class="profile-name-row">
+        <text class="profile-name">{{userInfo.nickname || '家庭用户'}}</text>
+        <text class="profile-badge">{{isLogin ? '已认证' : '未登录'}}</text>
+      </view>
+      <text class="profile-role">上门帮家庭服务用户</text>
+      <text class="profile-desc">{{userInfo.phone || '登录后可同步地址、订单与会员权益'}}</text>
+      <view class="profile-login-btn" wx:if="{{!isLogin}}" bindtap="onLogin">立即登录</view>
+    </view>
+  </view>
+
+  <view class="member-banner" bindtap="goMember">
+    <view>
+      <view class="member-chip">{{memberInfo.status}}</view>
+      <text class="member-title">{{memberInfo.level}}</text>
+      <text class="member-desc">到期时间 {{memberInfo.expireAt}}，支持优先派单与专属客服</text>
+    </view>
+    <text class="member-arrow">›</text>
+  </view>
+
+  <view class="section-card stats-card">
+    <view class="stat-item" bindtap="goOrders" data-tab="active">
+      <text class="stat-num">{{stats.monthOrders}}</text>
+      <text class="stat-label">本月订单</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="onQuickFunctionTap" data-action="favorites">
+      <text class="stat-num">{{stats.favoriteProviders}}</text>
+      <text class="stat-label">收藏帮手</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.savedHours}}</text>
+      <text class="stat-label">节省小时</text>
+    </view>
+  </view>
+
+  <view class="section-card quick-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">常用功能</text>
+        <text class="section-subtitle">订单、日历与会员统一管理</text>
+      </view>
+    </view>
+    <view class="quick-grid">
+      <view class="quick-item" wx:for="{{quickFunctions}}" wx:key="id" bindtap="onQuickFunctionTap" data-action="{{item.id}}">
+        <view class="quick-icon">{{item.icon}}</view>
+        <text class="quick-title">{{item.title}}</text>
+        <text class="quick-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card list-card">
+    <view class="section-head compact">
+      <view>
+        <text class="section-title">账户与设置</text>
+      </view>
+    </view>
+    <view class="list-item" wx:for="{{accountSettings}}" wx:key="id" bindtap="onAccountTap" data-action="{{item.id}}">
+      <view class="list-item-left">
+        <text class="list-icon">{{item.icon}}</text>
+        <text class="list-label">{{item.label}}</text>
+      </view>
+      <text class="list-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section-card list-card">
+    <view class="section-head compact">
+      <view>
+        <text class="section-title">帮助与支持</text>
+      </view>
+    </view>
+    <view class="list-item" wx:for="{{supportList}}" wx:key="id" bindtap="onSupportTap" data-action="{{item.id}}">
+      <view class="list-item-left">
+        <text class="list-icon">{{item.icon}}</text>
+        <text class="list-label">{{item.label}}</text>
+      </view>
+      <text class="list-arrow">›</text>
+    </view>
+  </view>
+</view>

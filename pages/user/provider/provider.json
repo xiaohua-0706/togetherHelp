@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "帮手详情",
+  "usingComponents": {
+    "rating-star": "/components/RatingStar/RatingStar"
+  }
+}

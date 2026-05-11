@@ -1,0 +1,53 @@
+<view class="page-shell search-page">
+  <view class="search-hero">
+    <text class="search-title">查找服务与帮手</text>
+    <text class="search-subtitle">按服务类型、帮手标签和服务区域快速筛选</text>
+  </view>
+
+  <view class="section-card search-header-card">
+    <view class="search-header">
+      <view class="search-bar">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" placeholder="搜索居家保洁、上门做饭、宠物照看" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" focus="{{!keyword}}" />
+      </view>
+      <text class="search-btn" bindtap="onSearch">搜索</text>
+    </view>
+    <view class="quick-keywords">
+      <text class="quick-keyword" wx:for="{{hotKeywords}}" wx:key="*this" bindtap="onQuickKeywordTap" data-keyword="{{item}}">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="search-loading" wx:if="{{loading}}">搜索中...</view>
+
+  <view class="search-results" wx:if="{{!loading}}">
+    <view class="results-head" wx:if="{{keyword}}">
+      <text class="results-title">搜索结果</text>
+      <text class="result-count">{{results.length}} 位帮手</text>
+    </view>
+
+    <view class="result-item section-card" wx:for="{{results}}" wx:key="id" bindtap="onProviderTap" data-id="{{item.id}}">
+      <image class="result-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      <view class="result-info">
+        <view class="result-top">
+          <text class="result-name">{{item.nickname}}</text>
+          <text class="result-distance">{{item.distance}}</text>
+        </view>
+        <view class="result-rating-row">
+          <rating-star score="{{item.rating}}" size="{{20}}"></rating-star>
+          <text class="result-rating">{{item.rating}}</text>
+        </view>
+        <view class="result-tags">
+          <text class="result-tag" wx:for="{{item.serviceTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+        <text class="result-intro">{{item.intro}}</text>
+      </view>
+      <text class="result-arrow">›</text>
+    </view>
+
+    <view class="no-result section-card" wx:if="{{keyword && results.length === 0}}">
+      <text class="no-result-icon">🔎</text>
+      <text class="no-result-title">未找到相关结果</text>
+      <text class="no-result-text">可以换一个关键词，或者直接发布新的上门需求。</text>
+    </view>
+  </view>
+</view>

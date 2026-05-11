@@ -1,0 +1,93 @@
+<view class="page-shell detail-page" wx:if="{{!loading && order}}">
+  <view class="detail-hero">
+    <view>
+      <text class="detail-hero-title">{{order.serviceTypeIcon}} {{order.serviceTypeText}}</text>
+      <text class="detail-hero-subtitle">{{order.statusText}} · {{order.scheduledDate}} {{order.scheduledHour}}</text>
+    </view>
+    <view class="detail-status-chip">{{order.statusText}}</view>
+  </view>
+
+  <view class="section-card detail-card">
+    <text class="section-title">服务信息</text>
+    <view class="detail-row">
+      <text class="detail-label">预约时间</text>
+      <text class="detail-value">{{order.scheduledDate}} {{order.scheduledHour}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">服务地址</text>
+      <text class="detail-value">{{order.address}} {{order.addressDetail}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">支付时间</text>
+      <text class="detail-value">{{order.paidAt}}</text>
+    </view>
+  </view>
+
+  <view class="section-card detail-card" wx:if="{{order.providerName}}">
+    <text class="section-title">服务管家</text>
+    <view class="provider-card-row">
+      <image class="provider-avatar" src="{{order.providerAvatar}}" mode="aspectFill"></image>
+      <view class="provider-main">
+        <text class="provider-name">{{order.providerName}}</text>
+        <view class="provider-rating-row">
+          <rating-star score="{{order.providerRating}}" size="{{20}}"></rating-star>
+          <text class="provider-rating">{{order.providerRating}}</text>
+        </view>
+      </view>
+      <view class="provider-contact" bindtap="onContact">联系</view>
+    </view>
+  </view>
+
+  <view class="section-card detail-card" wx:if="{{order.serviceRows && order.serviceRows.length}}">
+    <text class="section-title">{{order.serviceSectionTitle}}</text>
+    <view class="detail-row" wx:for="{{order.serviceRows}}" wx:key="label">
+      <text class="detail-label">{{item.label}}</text>
+      <text class="detail-value">{{item.value}}</text>
+    </view>
+  </view>
+
+  <view class="section-card detail-card" wx:if="{{order.remark}}">
+    <text class="section-title">补充说明</text>
+    <text class="detail-remark">{{order.remark}}</text>
+  </view>
+
+  <view class="section-card detail-card">
+    <text class="section-title">费用明细</text>
+    <view class="detail-row">
+      <text class="detail-label">服务费</text>
+      <text class="detail-value">¥{{order.serviceFee}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">平台服务费</text>
+      <text class="detail-value">¥{{order.platformFee}}</text>
+    </view>
+    <view class="detail-row detail-row-total">
+      <text class="detail-label">合计</text>
+      <text class="detail-value total-value">¥{{order.totalFee}}</text>
+    </view>
+  </view>
+
+  <view class="section-card detail-card">
+    <text class="section-title">订单进度</text>
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{order.timeline}}" wx:key="time">
+        <view class="timeline-dot {{index === order.timeline.length - 1 ? 'timeline-dot-active' : ''}}"></view>
+        <view class="timeline-content">
+          <text class="timeline-time">{{item.time}}</text>
+          <text class="timeline-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-bottom safe-bottom">
+    <view class="detail-btn detail-btn-outline" wx:if="{{order.status === 3}}" bindtap="onCancel">取消订单</view>
+    <view class="detail-btn detail-btn-outline" wx:if="{{order.status === 3 || order.status === 4}}" bindtap="onContact">联系帮手</view>
+    <view class="detail-btn detail-btn-primary" wx:if="{{order.status === 5}}" bindtap="onConfirm">确认完成</view>
+    <view class="detail-btn detail-btn-primary" wx:if="{{order.status >= 7 || order.status === 8}}" bindtap="onRepeat">再次预约</view>
+  </view>
+</view>
+
+<view class="detail-page" wx:if="{{loading}}">
+  <view class="loading-wrap">加载中...</view>
+</view>

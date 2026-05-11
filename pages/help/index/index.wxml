@@ -1,0 +1,22 @@
+<view class="page-shell help-page">
+  <view class="help-hero">
+    <text class="help-title">帮助中心</text>
+    <text class="help-subtitle">常见问题、订单协助和会员说明都放在这里</text>
+  </view>
+
+  <view class="section-card hotline-card">
+    <text class="hotline-title">人工客服</text>
+    <text class="hotline-desc">服务异常、退款售后或派单问题，可优先联系人工协助处理。</text>
+    <text class="hotline-phone">400-800-8800</text>
+  </view>
+
+  <view class="section-card faq-card" wx:for="{{faqList}}" wx:key="index">
+    <view class="faq-q" bindtap="onToggle" data-index="{{index}}">
+      <text class="faq-q-text">{{item.q}}</text>
+      <text class="faq-arrow">{{item.open ? '－' : '＋'}}</text>
+    </view>
+    <view class="faq-a" wx:if="{{item.open}}">
+      <text>{{item.a}}</text>
+    </view>
+  </view>
+</view>

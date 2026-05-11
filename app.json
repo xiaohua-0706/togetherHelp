@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/order/create/create",
+    "pages/order/list/list",
+    "pages/order/detail/detail",
+    "pages/schedule/index/index",
+    "pages/member/index/index",
+    "pages/user/profile/profile",
+    "pages/user/provider/provider",
+    "pages/address/list/list",
+    "pages/address/edit/edit",
+    "pages/favorites/index/index",
+    "pages/help/index/index",
+    "pages/feedback/index/index",
+    "pages/settings/index/index",
+    "pages/message/index/index",
+    "pages/search/index/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#edf4ff",
+    "navigationBarTitleText": "上门帮",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f7fc",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7e8aa7",
+    "selectedColor": "#3F78FF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home_active.png"
+      },
+      {
+        "pagePath": "pages/order/list/list",
+        "text": "订单",
+        "iconPath": "images/order.png",
+        "selectedIconPath": "images/order_active.png"
+      },
+      {
+        "pagePath": "pages/schedule/index/index",
+        "text": "日历",
+        "iconPath": "images/schedule.png",
+        "selectedIconPath": "images/schedule_active.png"
+      },
+      {
+        "pagePath": "pages/user/profile/profile",
+        "text": "我的",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user_active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于推荐附近的帮手"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

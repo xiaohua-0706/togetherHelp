@@ -1,0 +1,113 @@
+.message-page {
+  gap: 18rpx;
+}
+
+.message-hero {
+  padding: 8rpx 8rpx 10rpx;
+}
+
+.message-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.message-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #73819c;
+}
+
+.message-summary {
+  padding: 24rpx;
+}
+
+.message-summary-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.message-summary-label,
+.message-summary-desc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #7d8aa6;
+}
+
+.msg-item {
+  display: flex;
+  gap: 16rpx;
+  padding: 22rpx;
+}
+
+.msg-badge {
+  min-width: 72rpx;
+  height: 44rpx;
+  border-radius: 14rpx;
+  font-size: 22rpx;
+  line-height: 44rpx;
+  text-align: center;
+}
+
+.msg-order,
+.msg-service {
+  background: rgba(63, 120, 255, 0.1);
+  color: #3f78ff;
+}
+
+.msg-member {
+  background: rgba(255, 177, 61, 0.16);
+  color: #d98b12;
+}
+
+.msg-notice {
+  background: rgba(141, 154, 179, 0.16);
+  color: #6f7d98;
+}
+
+.msg-content { flex: 1; }
+
+.msg-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.msg-title {
+  font-size: 30rpx;
+  color: #18213d;
+  font-weight: 600;
+}
+
+.msg-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #6f7d98;
+  line-height: 1.6;
+}
+
+.msg-time {
+  font-size: 22rpx;
+  color: #9ca8c0;
+}
+
+.msg-dot {
+  align-self: center;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #ff6b76;
+}
+
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+}
+
+.empty-text { font-size: 28rpx; color: #8d9ab3; }

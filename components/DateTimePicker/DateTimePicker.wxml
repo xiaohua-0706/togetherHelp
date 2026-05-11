@@ -1,0 +1,48 @@
+<view class="datetime-picker">
+  <view class="picker-row">
+    <view class="picker-col" bindtap="onShowDate">
+      <text class="picker-label">日期</text>
+      <view class="picker-value-wrap">
+        <text class="picker-value">{{dateLabel || '请选择'}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </view>
+    <view class="picker-col" bindtap="onShowTime">
+      <text class="picker-label">时间</text>
+      <view class="picker-value-wrap">
+        <text class="picker-value">{{time || '请选择'}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期弹窗 -->
+  <view class="picker-modal" wx:if="{{dateVisible}}" catchtap="onCloseDate">
+    <view class="picker-content" catchtap="">
+      <view class="picker-header">
+        <text class="picker-title">选择日期</text>
+        <text class="picker-close" bindtap="onCloseDate">✕</text>
+      </view>
+      <scroll-view class="picker-scroll" scroll-y>
+        <view class="option-item {{date === item.value ? 'option-active' : ''}}" wx:for="{{dateOptions}}" wx:key="value" bindtap="onDateSelect" data-value="{{item.value}}" data-label="{{item.label}}">
+          <text>{{item.label}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 时间弹窗 -->
+  <view class="picker-modal" wx:if="{{timeVisible}}" catchtap="onCloseTime">
+    <view class="picker-content" catchtap="">
+      <view class="picker-header">
+        <text class="picker-title">选择时间</text>
+        <text class="picker-close" bindtap="onCloseTime">✕</text>
+      </view>
+      <scroll-view class="picker-scroll" scroll-y>
+        <view class="option-item {{time === item ? 'option-active' : ''}}" wx:for="{{timeOptions}}" wx:key="*this" bindtap="onTimeSelect" data-value="{{item}}">
+          <text>{{item}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

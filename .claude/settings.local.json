@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"e:/lyt/code/help/pages/index\" \"e:/lyt/code/help/pages/order/create\" \"e:/lyt/code/help/pages/order/list\" \"e:/lyt/code/help/pages/user/profile\" \"e:/lyt/code/help/pages/user/provider\" \"e:/lyt/code/help/components/StatusTag\" \"e:/lyt/code/help/components/RatingStar\" \"e:/lyt/code/help/components/AddressPicker\" \"e:/lyt/code/help/components/DateTimePicker\" \"e:/lyt/code/help/images\")",
+      "Bash(node generate_icons.js)",
+      "Bash(sed -i 's/#FF6B35/#2B7BD6/g' app.json app.wxss components/AddressPicker/AddressPicker.wxss components/DateTimePicker/DateTimePicker.wxss components/RatingStar/RatingStar.wxss components/StatusTag/StatusTag.wxss pages/address/edit/edit.wxss pages/address/list/list.wxss pages/favorites/index/index.wxss pages/feedback/index/index.wxss pages/help/index/index.wxss pages/index/index.js pages/index/index.wxml pages/index/index.wxss pages/order/create/create.wxss pages/order/detail/detail.wxss pages/order/list/list.wxss pages/search/index/index.wxss pages/user/profile/profile.wxss pages/user/provider/provider.wxss)",
+      "Bash(sed -i 's/#FF8C42/#4A90D9/g' app.wxss pages/user/profile/profile.wxss pages/order/detail/detail.wxss)",
+      "Bash(sed -i 's/rgba\\(255, *107, *53,/rgba\\(43, 123, 214,/g' components/AddressPicker/AddressPicker.wxss components/DateTimePicker/DateTimePicker.wxss pages/index/index.wxss pages/order/create/create.wxss pages/user/provider/provider.wxss pages/search/index/index.wxss pages/favorites/index/index.wxss pages/address/list/list.wxss)",
+      "Bash(sed -i 's/rgba\\(255, *140, *66,/rgba\\(74, 144, 217,/g' components/StatusTag/StatusTag.wxss)",
+      "Bash(sed -i 's/#2B7BD6/#0EA5E9/g' app.json app.wxss components/AddressPicker/AddressPicker.wxss components/DateTimePicker/DateTimePicker.wxss components/RatingStar/RatingStar.wxss components/StatusTag/StatusTag.wxss pages/address/edit/edit.wxss pages/address/list/list.wxss pages/favorites/index/index.wxss pages/feedback/index/index.wxss pages/help/index/index.wxss pages/index/index.js pages/index/index.wxml pages/index/index.wxss pages/order/create/create.wxss pages/order/detail/detail.wxss pages/order/list/list.wxss pages/search/index/index.wxss pages/user/profile/profile.wxss pages/user/provider/provider.wxss)",
+      "Bash(sed -i 's/#4A90D9/#38BDF8/g' app.wxss components/StatusTag/StatusTag.wxss pages/index/index.js pages/index/index.wxss pages/user/profile/profile.wxss pages/order/detail/detail.wxss)"
+    ],
+    "additionalDirectories": [
+      "e:\\lyt\\code\\help\\pages"
+    ]
+  }
+}

@@ -1,0 +1,309 @@
+<view class="page-create-order">
+  <view class="create-hero">
+    <text class="create-title">{{step === 1 ? '预约上门服务' : step === 2 ? '完善服务信息' : '确认支付并派单'}}</text>
+    <text class="create-subtitle">保留你现有的下单逻辑，升级为更清晰的服务发布体验</text>
+  </view>
+
+  <view class="section-card step-bar">
+    <view class="step-item {{step >= 1 ? 'step-active' : ''}}">
+      <view class="step-dot">1</view>
+      <text class="step-label">选服务</text>
+    </view>
+    <view class="step-line {{step >= 2 ? 'line-active' : ''}}"></view>
+    <view class="step-item {{step >= 2 ? 'step-active' : ''}}">
+      <view class="step-dot">2</view>
+      <text class="step-label">填信息</text>
+    </view>
+    <view class="step-line {{step >= 3 ? 'line-active' : ''}}"></view>
+    <view class="step-item {{step >= 3 ? 'step-active' : ''}}">
+      <view class="step-dot">3</view>
+      <text class="step-label">确认支付</text>
+    </view>
+  </view>
+
+  <view class="section-card service-select-card" wx:if="{{step === 1}}">
+    <view class="section-head">
+      <view>
+        <text class="section-title">选择服务类型</text>
+        <text class="section-subtitle">围绕家庭高频需求提供标准化服务</text>
+      </view>
+    </view>
+    <view class="service-type-list">
+      <view class="service-type-item {{formData.serviceType === item.id ? 'service-type-active' : ''}}" wx:for="{{serviceTypes}}" wx:key="id" bindtap="onServiceTypeSelect" data-type="{{item.id}}">
+        <view class="service-top-row">
+          <text class="service-type-icon">{{item.icon}}</text>
+          <text class="service-type-price">¥{{item.price}} {{item.unit}}</text>
+        </view>
+        <text class="service-type-name">{{item.name}}</text>
+        <text class="service-type-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{step === 2}}">
+    <view class="section-card selected-service-card" wx:if="{{selectedService}}">
+      <view class="selected-service-top">
+        <view>
+          <text class="selected-service-name">{{selectedService.icon}} {{selectedService.name}}</text>
+          <text class="selected-service-desc">{{selectedService.desc}}</text>
+        </view>
+        <text class="selected-service-price">¥{{selectedService.price}} {{selectedService.unit}}</text>
+      </view>
+    </view>
+
+    <view class="section-card form-section-card">
+      <view class="section-head">
+        <view>
+          <text class="section-title">服务安排</text>
+          <text class="section-subtitle">确定上门时间和服务地点</text>
+        </view>
+      </view>
+      <view class="schedule-grid">
+        <view class="schedule-item" bindtap="showDatePicker">
+          <text class="schedule-label">上门日期</text>
+          <text class="schedule-value">{{formData.scheduledDate || '请选择'}}</text>
+        </view>
+        <view class="schedule-item" bindtap="showTimePicker">
+          <text class="schedule-label">上门时间</text>
+          <text class="schedule-value">{{formData.scheduledTime || '请选择'}}</text>
+        </view>
+      </view>
+      <view class="address-display" bindtap="showAddressPicker">
+        <text class="address-icon">📍</text>
+        <view class="address-info">
+          <text class="address-main">{{addressText || '请选择服务地址'}}</text>
+          <text class="address-detail" wx:if="{{formData.address}}">{{formData.address}}</text>
+        </view>
+        <text class="address-change">切换</text>
+      </view>
+    </view>
+
+    <view class="section-card form-section-card" wx:if="{{formData.serviceType === 1}}">
+      <view class="section-head">
+        <view>
+          <text class="section-title">宠物信息</text>
+          <text class="section-subtitle">帮助帮手提前了解宠物习惯</text>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">宠物昵称</text>
+        <input class="form-input" placeholder="请输入宠物昵称" value="{{formData.petName}}" bindinput="onInputChange" data-field="petName" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">品种说明</text>
+        <input class="form-input" placeholder="请输入宠物品种" value="{{formData.petBreed}}" bindinput="onInputChange" data-field="petBreed" />
+      </view>
+      <view class="form-checkbox-group">
+        <view class="checkbox-item" bindtap="onCheckboxToggle" data-field="leashAgree">
+          <view class="checkbox-icon {{formData.leashAgree ? 'checked' : ''}}">✔</view>
+          <text class="checkbox-label">我承诺外出期间全程使用牵引绳</text>
+          <text class="checkbox-required">*</text>
+        </view>
+        <view class="checkbox-item" bindtap="onCheckboxToggle" data-field="hasLicense">
+          <view class="checkbox-icon {{formData.hasLicense ? 'checked' : ''}}">✔</view>
+          <text class="checkbox-label">已办理宠物证件</text>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">补充说明</text>
+        <textarea class="form-textarea" placeholder="例如怕生、喂食时间、不能快跑等" value="{{formData.remark}}" bindinput="onInputChange" data-field="remark" maxlength="200" />
+      </view>
+    </view>
+
+    <view class="section-card form-section-card" wx:if="{{formData.serviceType === 2}}">
+      <view class="section-head">
+        <view>
+          <text class="section-title">用餐需求</text>
+          <text class="section-subtitle">让帮手提前准备更合适的菜单节奏</text>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">预计菜品数</text>
+        <view class="dish-count-row">
+          <view class="dish-btn" bindtap="onDishCountChange" data-delta="-1">-</view>
+          <text class="dish-count-num">{{formData.dishCount}}</text>
+          <view class="dish-btn" bindtap="onDishCountChange" data-delta="1">+</view>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">忌口与偏好</text>
+        <input class="form-input" placeholder="如：少油少辣、海鲜过敏" value="{{formData.dietRestriction}}" bindinput="onInputChange" data-field="dietRestriction" />
+      </view>
+      <view class="safety-tip">
+        <text class="tip-icon">⚠️</text>
+        <text class="tip-text">涉及明火时，帮手会按厨房安全规范执行并提醒现场注意事项。</text>
+      </view>
+    </view>
+
+    <view class="section-card form-section-card" wx:if="{{formData.serviceType === 3}}">
+      <view class="section-head">
+        <view>
+          <text class="section-title">保洁需求</text>
+          <text class="section-subtitle">明确面积和重点区域，平台便于更准确报价</text>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">房屋面积（㎡）</text>
+        <input class="form-input" type="digit" placeholder="请输入面积" value="{{formData.houseArea}}" bindinput="onInputChange" data-field="houseArea" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">重点区域</text>
+        <view class="focus-area-list">
+          <view class="focus-area-item {{formData.focusAreas.indexOf('kitchen') >= 0 ? 'focus-active' : ''}}" bindtap="onFocusAreaToggle" data-area="kitchen">
+            <text>厨房</text>
+          </view>
+          <view class="focus-area-item {{formData.focusAreas.indexOf('bathroom') >= 0 ? 'focus-active' : ''}}" bindtap="onFocusAreaToggle" data-area="bathroom">
+            <text>卫生间</text>
+          </view>
+          <view class="focus-area-item {{formData.focusAreas.indexOf('window') >= 0 ? 'focus-active' : ''}}" bindtap="onFocusAreaToggle" data-area="window">
+            <text>玻璃</text>
+          </view>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">补充说明</text>
+        <textarea class="form-textarea" placeholder="例如需要自带清洁工具、宠物需避开清洁区域等" value="{{formData.remark}}" bindinput="onInputChange" data-field="remark" maxlength="200" />
+      </view>
+    </view>
+
+    <view class="section-card form-section-card">
+      <view class="section-head">
+        <view>
+          <text class="section-title">派单方式</text>
+          <text class="section-subtitle">可交给平台智能匹配，也可指定熟悉的帮手</text>
+        </view>
+      </view>
+      <view class="provider-choice">
+        <view class="choice-option {{providerChoice === 'auto' ? 'choice-active' : ''}}" bindtap="onProviderChoice" data-choice="auto">
+          <view class="choice-radio {{providerChoice === 'auto' ? 'radio-active' : ''}}"></view>
+          <view>
+            <text class="choice-label">智能匹配</text>
+            <text class="choice-desc">根据服务区域、评价与时间自动派单</text>
+          </view>
+        </view>
+        <view class="choice-option {{providerChoice === '指定' ? 'choice-active' : ''}}" bindtap="onProviderChoice" data-choice="指定">
+          <view class="choice-radio {{providerChoice === '指定' ? 'radio-active' : ''}}"></view>
+          <view>
+            <text class="choice-label">指定帮手</text>
+            <text class="choice-desc">适合复购或熟悉的服务管家</text>
+          </view>
+        </view>
+      </view>
+      <view class="provider-select" wx:if="{{providerChoice === '指定'}}">
+        <picker mode="selector" range="{{providerList}}" range-key="nickname" bindchange="onProviderSelect">
+          <view class="picker-display">
+            <text>{{selectedProviderName || '请选择帮手'}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="section-card assurance-card">
+      <text class="section-title">服务保障</text>
+      <view class="assurance-row">实名认证帮手上岗，服务进度实时可查</view>
+      <view class="assurance-row">支持异常补派、退款和客服协同跟进</view>
+      <view class="assurance-row">预约成功后可在订单页查看最新派单状态</view>
+    </view>
+  </block>
+
+  <block wx:if="{{step === 3}}">
+    <view class="section-card confirm-card">
+      <view class="section-head">
+        <view>
+          <text class="section-title">预约摘要</text>
+          <text class="section-subtitle">确认无误后即可支付并创建订单</text>
+        </view>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">服务类型</text>
+        <text class="confirm-value">{{selectedService ? selectedService.name : '未选择'}}</text>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">上门时间</text>
+        <text class="confirm-value">{{formData.scheduledDate}} {{formData.scheduledTime}}</text>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">服务地址</text>
+        <text class="confirm-value">{{formData.address || '未选择'}}</text>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">派单方式</text>
+        <text class="confirm-value">{{providerChoice === 'auto' ? '平台智能匹配' : (selectedProviderName || '指定帮手')}}</text>
+      </view>
+    </view>
+
+    <view class="section-card fee-card">
+      <text class="section-title">费用明细</text>
+      <view class="fee-row">
+        <text class="fee-label">服务费</text>
+        <text class="fee-value">¥{{feeDetail.serviceFee}}</text>
+      </view>
+      <view class="fee-row">
+        <text class="fee-label">平台服务费</text>
+        <text class="fee-value">¥{{feeDetail.platformFee}}</text>
+      </view>
+      <view class="fee-row fee-total">
+        <text class="fee-label">合计</text>
+        <text class="fee-value fee-total-value">¥{{feeDetail.totalFee}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="bottom-action safe-bottom">
+    <view class="btn-prev" wx:if="{{step > 1}}" bindtap="onStepPrev">上一步</view>
+    <view class="btn-next {{step !== 3 && !canNext ? 'btn-disabled' : ''}}" bindtap="onStepNext">
+      {{step === 3 ? '确认支付' : '下一步'}}
+    </view>
+  </view>
+
+  <!-- 日期选择器弹窗 -->
+  <view class="picker-modal" wx:if="{{datePickerVisible}}" catchtap="hideDatePicker">
+    <view class="picker-modal-content" catchtap="">
+      <view class="picker-header">
+        <text>选择日期</text>
+        <text class="picker-close" bindtap="hideDatePicker">✕</text>
+      </view>
+      <scroll-view class="date-scroll" scroll-y>
+        <view class="date-item {{formData.scheduledDate === item.value ? 'date-active' : ''}}" wx:for="{{dateOptions}}" wx:key="value" bindtap="onDateSelect" data-value="{{item.value}}">
+          <text>{{item.label}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 时间选择器弹窗 -->
+  <view class="picker-modal" wx:if="{{timePickerVisible}}" catchtap="hideTimePicker">
+    <view class="picker-modal-content" catchtap="">
+      <view class="picker-header">
+        <text>选择时间</text>
+        <text class="picker-close" bindtap="hideTimePicker">✕</text>
+      </view>
+      <scroll-view class="time-scroll" scroll-y>
+        <view class="time-item {{formData.scheduledTime === item ? 'time-active' : ''}}" wx:for="{{timeOptions}}" wx:key="*this" bindtap="onTimeSelect" data-value="{{item}}">
+          <text>{{item}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 地址选择器弹窗 -->
+  <view class="picker-modal" wx:if="{{addressPickerVisible}}" catchtap="hideAddressPicker">
+    <view class="picker-modal-content address-modal-content" catchtap="">
+      <view class="picker-header">
+        <text>选择地址</text>
+        <text class="picker-close" bindtap="hideAddressPicker">✕</text>
+      </view>
+      <view class="address-current" bindtap="useCurrentLocation">
+        <text class="address-icon">📍</text>
+        <text class="address-current-text">使用当前定位</text>
+      </view>
+      <scroll-view class="address-scroll" scroll-y>
+        <view class="address-item {{selectedAddressId === item.id ? 'address-item-active' : ''}}" wx:for="{{addressList}}" wx:key="id" bindtap="onAddressSelect" data-id="{{item.id}}">
+          <text class="address-item-main">{{item.area}}·{{item.community}}</text>
+          <text class="address-item-detail">{{item.detail}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

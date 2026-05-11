@@ -1,0 +1,22 @@
+/* 评分星星组件 */
+.rating-star {
+  display: inline-flex;
+  gap: 2rpx;
+}
+
+.star {
+  display: inline-block;
+}
+
+.star-full {
+  color: #0EA5E9;
+}
+
+.star-half {
+  color: #0EA5E9;
+  opacity: 0.6;
+}
+
+.star-empty {
+  color: #cccccc;
+}

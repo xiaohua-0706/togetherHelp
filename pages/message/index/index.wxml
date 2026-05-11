@@ -1,0 +1,28 @@
+<view class="page-shell message-page">
+  <view class="message-hero">
+    <text class="message-title">消息中心</text>
+    <text class="message-subtitle">订单进度、会员权益和服务提醒都会汇总在这里</text>
+  </view>
+
+  <view class="section-card message-summary">
+    <text class="message-summary-value">{{messages.length}}</text>
+    <text class="message-summary-label">全部消息</text>
+    <text class="message-summary-desc">未读 {{unreadCount}} 条</text>
+  </view>
+
+  <view class="msg-item section-card {{!item.read ? 'msg-unread' : ''}}" wx:for="{{messages}}" wx:key="id" bindtap="onMessageTap" data-id="{{item.id}}">
+    <view class="msg-badge msg-{{item.type}}">{{item.type === 'order' ? '订单' : item.type === 'service' ? '服务' : item.type === 'member' ? '会员' : '通知'}}</view>
+    <view class="msg-content">
+      <view class="msg-head">
+        <text class="msg-title">{{item.title}}</text>
+        <text class="msg-time">{{item.time}}</text>
+      </view>
+      <text class="msg-desc">{{item.content}}</text>
+    </view>
+    <view class="msg-dot" wx:if="{{!item.read}}"></view>
+  </view>
+
+  <view class="empty section-card" wx:if="{{messages.length === 0}}">
+    <text class="empty-text">暂无消息</text>
+  </view>
+</view>

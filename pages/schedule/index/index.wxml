@@ -1,0 +1,69 @@
+<view class="page-shell schedule-page">
+  <view class="section-card schedule-summary">
+    <view class="summary-item">
+      <text class="summary-value">{{summary.monthTotal}}</text>
+      <text class="summary-label">本月预约</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-value">{{summary.pendingCount}}</text>
+      <text class="summary-label">待上门</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-value">{{summary.confirmedCount}}</text>
+      <text class="summary-label">已确认</text>
+    </view>
+  </view>
+
+  <view class="section-card calendar-card">
+    <view class="calendar-head">
+      <text class="calendar-nav" bindtap="onPrevMonth">‹</text>
+      <text class="calendar-title">{{currentMonth}}</text>
+      <text class="calendar-nav" bindtap="onNextMonth">›</text>
+    </view>
+    <view class="week-row">
+      <text class="week-item" wx:for="{{weekList}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="calendar-grid">
+      <view class="day-cell {{item.empty ? 'day-empty' : ''}} {{item.isSelected ? 'day-selected' : ''}}" wx:for="{{calendarDays}}" wx:key="id" bindtap="onSelectDate" data-date="{{item.dateKey}}">
+        <block wx:if="{{!item.empty}}">
+          <text class="day-number">{{item.day}}</text>
+          <view class="day-dot" wx:if="{{item.hasPlan}}"></view>
+          <text class="day-plan-count" wx:if="{{item.planCount > 1}}">{{item.planCount}}</text>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card agenda-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">当日安排</text>
+        <text class="section-subtitle">{{selectedDate}}，共 {{selectedPlans.length}} 项服务</text>
+      </view>
+    </view>
+
+    <view class="agenda-empty" wx:if="{{selectedPlans.length === 0}}">
+      <text class="agenda-empty-title">当天暂无预约</text>
+      <text class="agenda-empty-desc">可以提前为家庭服务做个新安排</text>
+    </view>
+
+    <view class="agenda-list" wx:if="{{selectedPlans.length > 0}}">
+      <view class="agenda-item" wx:for="{{selectedPlans}}" wx:key="id" bindtap="onPlanTap" data-id="{{item.id}}">
+        <view class="agenda-time">
+          <text class="agenda-time-main">{{item.time}}</text>
+          <text class="agenda-time-sub">{{item.endTime}}</text>
+        </view>
+        <view class="agenda-main">
+          <text class="agenda-title">{{item.title}}</text>
+          <text class="agenda-meta">{{item.address}}</text>
+          <text class="agenda-meta">服务管家：{{item.provider}}</text>
+        </view>
+        <view class="agenda-status agenda-{{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="create-btn" bindtap="onCreateOrder">＋</view>
+</view>

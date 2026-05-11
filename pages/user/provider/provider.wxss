@@ -1,0 +1,265 @@
+.provider-page {
+  gap: 18rpx;
+  padding-bottom: 160rpx;
+}
+
+.provider-hero {
+  padding: 28rpx;
+  border-radius: 30rpx;
+  background: linear-gradient(135deg, #5d95ff 0%, #3c74ff 52%, #2f64f4 100%);
+  box-shadow: 0 18rpx 36rpx rgba(63, 120, 255, 0.22);
+}
+
+.provider-hero-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.hero-action {
+  min-width: 104rpx;
+  height: 48rpx;
+  padding: 0 14rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.hero-action-ghost {
+  min-width: 88rpx;
+}
+
+.provider-profile {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.provider-big-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 36rpx;
+}
+
+.provider-profile-main {
+  flex: 1;
+}
+
+.provider-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.provider-big-name {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.provider-badge {
+  padding: 0 12rpx;
+  height: 38rpx;
+  line-height: 38rpx;
+  border-radius: 12rpx;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 20rpx;
+}
+
+.provider-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.provider-rating-num {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.provider-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 14rpx;
+}
+
+.provider-meta-item {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.service-section,
+.intro-section,
+.review-section {
+  padding: 26rpx;
+}
+
+.section-head {
+  margin-bottom: 18rpx;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.service-tag-item {
+  padding: 0 16rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  border-radius: 16rpx;
+  background: rgba(63, 120, 255, 0.1);
+  color: #3f78ff;
+  font-size: 22rpx;
+}
+
+.price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  margin-top: 20rpx;
+}
+
+.price-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(180deg, #f9fbff 0%, #f4f8ff 100%);
+}
+
+.price-label {
+  font-size: 26rpx;
+  color: #18213d;
+  font-weight: 600;
+}
+
+.price-main {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.price-value {
+  font-size: 36rpx;
+  color: #3f78ff;
+  font-weight: 700;
+}
+
+.price-unit {
+  font-size: 22rpx;
+  color: #8d9ab3;
+}
+
+.intro-text {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #5f6f8f;
+  line-height: 1.7;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.sort-btn {
+  align-self: flex-start;
+  padding: 0 14rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  border-radius: 14rpx;
+  background: rgba(63, 120, 255, 0.1);
+  color: #3f78ff;
+  font-size: 22rpx;
+}
+
+.review-item {
+  padding: 18rpx 0;
+  border-top: 1rpx solid rgba(208, 221, 248, 0.8);
+}
+
+.review-item:first-of-type {
+  border-top: none;
+}
+
+.review-header {
+  display: flex;
+  gap: 12rpx;
+}
+
+.review-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 24rpx;
+}
+
+.review-main {
+  flex: 1;
+}
+
+.review-top-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 6rpx;
+}
+
+.review-name {
+  font-size: 26rpx;
+  color: #18213d;
+  font-weight: 600;
+}
+
+.review-time {
+  font-size: 22rpx;
+  color: #8d9ab3;
+}
+
+.review-content {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #5f6f8f;
+  line-height: 1.7;
+}
+
+.review-bottom {
+  padding-top: 12rpx;
+  text-align: center;
+}
+
+.view-all {
+  font-size: 24rpx;
+  color: #3f78ff;
+}
+
+.book-btn-wrap {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 24rpx;
+}
+
+.book-btn {
+  height: 88rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #4b85ff 0%, #2f64f4 100%);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 88rpx;
+  text-align: center;
+  box-shadow: 0 14rpx 30rpx rgba(63, 120, 255, 0.22);
+}

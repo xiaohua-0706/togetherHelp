@@ -1,0 +1,258 @@
+.schedule-page {
+  gap: 24rpx;
+  padding-bottom: 140rpx;
+}
+
+.schedule-summary {
+  display: flex;
+  align-items: stretch;
+  padding: 16rpx 0;
+}
+
+.summary-item {
+  flex: 1;
+  min-height: 132rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.summary-divider {
+  width: 1rpx;
+  margin: 20rpx 0;
+  background: rgba(208, 221, 248, 0.9);
+}
+
+.summary-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #7d8aa6;
+}
+
+.calendar-card,
+.agenda-card {
+  padding: 26rpx;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-nav {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 18rpx;
+  background: rgba(63, 120, 255, 0.1);
+  color: #3f78ff;
+  font-size: 34rpx;
+  line-height: 60rpx;
+  text-align: center;
+}
+
+.calendar-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.week-row {
+  display: flex;
+  margin-top: 22rpx;
+}
+
+.week-item {
+  width: 14.2857%;
+  text-align: center;
+  font-size: 24rpx;
+  color: #7d8aa6;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.day-cell {
+  position: relative;
+  width: 14.2857%;
+  height: 96rpx;
+  border-radius: 22rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-empty {
+  opacity: 0;
+}
+
+.day-selected {
+  background: linear-gradient(135deg, #4b85ff 0%, #2f64f4 100%);
+  box-shadow: 0 12rpx 26rpx rgba(63, 120, 255, 0.2);
+}
+
+.day-number {
+  font-size: 30rpx;
+  color: #18213d;
+}
+
+.day-selected .day-number {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.day-dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin-top: 10rpx;
+  border-radius: 5rpx;
+  background: #3f78ff;
+}
+
+.day-selected .day-dot {
+  background: #ffffff;
+}
+
+.day-plan-count {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  padding: 0 6rpx;
+  border-radius: 14rpx;
+  background: rgba(63, 120, 255, 0.12);
+  color: #3f78ff;
+  font-size: 18rpx;
+  line-height: 28rpx;
+  text-align: center;
+}
+
+.day-selected .day-plan-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.agenda-empty {
+  padding: 48rpx 0 24rpx;
+  text-align: center;
+}
+
+.agenda-empty-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #18213d;
+}
+
+.agenda-empty-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7d8aa6;
+}
+
+.agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.agenda-item {
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(180deg, #f9fbff 0%, #f4f8ff 100%);
+}
+
+.agenda-time {
+  width: 96rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  background: rgba(63, 120, 255, 0.1);
+}
+
+.agenda-time-main {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3f78ff;
+}
+
+.agenda-time-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #7d8aa6;
+}
+
+.agenda-main {
+  flex: 1;
+}
+
+.agenda-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #18213d;
+}
+
+.agenda-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #73819c;
+}
+
+.agenda-status {
+  align-self: flex-start;
+  padding: 0 16rpx;
+  height: 46rpx;
+  line-height: 46rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.agenda-blue {
+  background: rgba(63, 120, 255, 0.12);
+  color: #3f78ff;
+}
+
+.agenda-gold {
+  background: rgba(255, 177, 61, 0.16);
+  color: #d98b12;
+}
+
+.agenda-green {
+  background: rgba(86, 198, 169, 0.16);
+  color: #229373;
+}
+
+.create-btn {
+  position: fixed;
+  right: 30rpx;
+  bottom: calc(36rpx + env(safe-area-inset-bottom));
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #4b85ff 0%, #2f64f4 100%);
+  color: #ffffff;
+  font-size: 52rpx;
+  line-height: 96rpx;
+  text-align: center;
+  box-shadow: 0 16rpx 30rpx rgba(63, 120, 255, 0.24);
+}

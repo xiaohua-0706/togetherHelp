@@ -1,0 +1,27 @@
+<view class="page-shell address-edit-page">
+  <view class="address-edit-hero">
+    <text class="address-edit-title">{{isEdit ? '编辑地址' : '新增地址'}}</text>
+    <text class="address-edit-subtitle">完善服务上门地点，预约时可直接复用</text>
+  </view>
+
+  <view class="section-card form-section">
+    <view class="form-item">
+      <text class="form-label">服务区域</text>
+      <input class="form-input" placeholder="如：建邺区" value="{{form.area}}" bindinput="onInputChange" data-field="area" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">小区 / 大厦</text>
+      <input class="form-input" placeholder="如：万达华府" value="{{form.community}}" bindinput="onInputChange" data-field="community" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">详细门牌</text>
+      <input class="form-input" placeholder="如：3栋205室" value="{{form.detail}}" bindinput="onInputChange" data-field="detail" />
+    </view>
+  </view>
+
+  <view class="section-card form-section">
+    <view class="location-btn" bindtap="onChooseLocation">📍 从地图快速填充</view>
+  </view>
+
+  <view class="save-btn" bindtap="onSave">保存地址</view>
+</view>

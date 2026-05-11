@@ -1,0 +1,80 @@
+<view class="page-shell order-page">
+  <view class="section-card order-summary">
+    <view class="summary-card" wx:for="{{summaryCards}}" wx:key="id" bindtap="onTabChange" data-tab="{{item.id}}">
+      <text class="summary-value">{{item.value}}</text>
+      <text class="summary-label">{{item.label}}</text>
+      <text class="summary-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="section-card tab-card">
+    <view class="tab-chip {{currentTab === item.id ? 'tab-chip-active' : ''}}" wx:for="{{tabList}}" wx:key="id" bindtap="onTabChange" data-tab="{{item.id}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <scroll-view class="order-scroll" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}" bindscrolltolower="onReachBottom" lower-threshold="100">
+    <view class="empty-state" wx:if="{{orders.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-title">当前暂无相关订单</text>
+      <text class="empty-desc">可以先预约一项家庭服务，系统会为你安排上门帮手</text>
+      <view class="empty-btn" bindtap="goCreateOrder">去预约</view>
+    </view>
+
+    <view class="order-list" wx:if="{{orders.length > 0}}">
+      <view class="section-card order-card" wx:for="{{orders}}" wx:key="orderNo" bindtap="onOrderTap" data-orderno="{{item.orderNo}}">
+        <view class="order-card-head">
+          <view>
+            <text class="order-service">{{item.serviceTypeIcon}} {{item.serviceTypeText}}</text>
+            <text class="order-no">订单号 {{item.shortOrderNo}}</text>
+          </view>
+          <view class="order-status order-status-{{item.statusTheme}}">{{item.statusText}}</view>
+        </view>
+
+        <text class="order-countdown" wx:if="{{item.showPayCountdown && countdownTexts[item.orderNo]}}">支付剩余 {{countdownTexts[item.orderNo]}}</text>
+
+        <view class="order-info-row">
+          <text class="order-info-label">上门时间</text>
+          <text class="order-info-value">{{item.scheduledLabel}}</text>
+        </view>
+        <view class="order-info-row">
+          <text class="order-info-label">服务地址</text>
+          <text class="order-info-value">{{item.address}}</text>
+        </view>
+        <view class="order-info-row" wx:if="{{item.providerName}}">
+          <text class="order-info-label">服务管家</text>
+          <text class="order-info-value">{{item.providerName}}</text>
+        </view>
+        <view class="order-info-row" wx:if="{{item.status === 8 && item.cancelReason}}">
+          <text class="order-info-label">取消原因</text>
+          <text class="order-info-value">{{item.cancelReason}}</text>
+        </view>
+
+        <view class="order-progress-block" wx:if="{{item.progressPercent > 0}}">
+          <view class="order-progress-track">
+            <view class="order-progress-fill order-progress-{{item.statusTheme}}" style="width: {{item.progressPercent}}%;"></view>
+          </view>
+          <text class="order-progress-text">{{item.statusHint}}</text>
+        </view>
+
+        <view class="order-footer">
+          <view>
+            <text class="order-fee-label">费用</text>
+            <text class="order-fee">{{item.totalFee > 0 ? ('¥' + item.totalFee) : '待确认'}}</text>
+          </view>
+          <view class="order-buttons">
+            <view class="order-btn order-btn-{{btn.type}}" wx:for="{{item.buttons}}" wx:key="action" catchtap="onOrderAction" data-action="{{btn.action}}" data-orderno="{{item.orderNo}}">
+              {{btn.label}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="load-more" wx:if="{{loadingMore}}">加载中...</view>
+    <view class="load-more" wx:if="{{noMore && orders.length > 0}}">没有更多了</view>
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <view class="book-btn safe-bottom" bindtap="goCreateOrder">预约上门服务</view>
+</view>

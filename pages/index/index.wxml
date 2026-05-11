@@ -1,0 +1,169 @@
+<view class="page-shell home-page">
+  <view class="home-header">
+    <view>
+      <text class="home-greeting">{{greetingText}}，{{displayName}}</text>
+      <text class="home-subtitle">把居家服务安排得更稳妥一些</text>
+    </view>
+    <view class="home-header-right">
+      <view class="message-btn" bindtap="onMessageTap">
+        <text class="message-icon">🔔</text>
+        <view class="message-badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+      </view>
+      <image class="header-avatar" src="{{userAvatar}}" mode="aspectFill" bindtap="onAvatarTap"></image>
+    </view>
+  </view>
+
+  <view class="location-search section-card">
+    <view class="location-row" bindtap="onCityTap">
+      <view class="location-label-wrap">
+        <text class="location-icon">📍</text>
+        <text class="location-label">当前服务区域</text>
+      </view>
+      <text class="location-value">{{location.city}} · {{location.district || '全城'}}</text>
+    </view>
+    <view class="search-row">
+      <view class="search-box">
+        <text class="search-icon">🔎</text>
+        <input class="search-input" placeholder="搜索居家保洁、上门做饭、宠物照看" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearchTap" confirm-type="search" />
+      </view>
+      <view class="search-btn" bindtap="onSearchTap">搜索</view>
+    </view>
+    <view class="location-tip-inline" wx:if="{{locationPermissionDenied}}" bindtap="initLocation">
+      <text>定位未开启，点击重新获取附近帮手</text>
+    </view>
+  </view>
+
+  <view class="hero-card">
+    <view class="hero-top-row">
+      <view class="chip hero-chip">本周服务总览</view>
+      <view class="member-entry" bindtap="onMemberTap">安心会员权益</view>
+    </view>
+    <view class="hero-main">
+      <view class="hero-main-left">
+        <text class="hero-label">已安排上门服务</text>
+        <view class="hero-total-row">
+          <text class="hero-total">{{hero.totalOrders}}</text>
+          <text class="hero-unit">单</text>
+        </view>
+        <text class="hero-desc">待上门 {{hero.pendingCount}} 单，累计服务 {{hero.serviceHours}} 小时</text>
+        <text class="hero-desc secondary">{{hero.memberTips}}</text>
+      </view>
+      <view class="hero-ring">
+        <view class="hero-ring-inner">
+          <text class="hero-ring-value">{{hero.fulfillmentRate}}%</text>
+          <text class="hero-ring-label">履约率</text>
+        </view>
+      </view>
+    </view>
+    <view class="hero-stats">
+      <view class="hero-stat" wx:for="{{overviewList}}" wx:key="id">
+        <text class="hero-stat-icon">{{item.icon}}</text>
+        <text class="hero-stat-value">{{item.value}}</text>
+        <text class="hero-stat-label">{{item.label}}</text>
+        <text class="hero-stat-delta">{{item.delta}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card quick-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">快捷入口</text>
+        <text class="section-subtitle">高频服务一屏直达</text>
+      </view>
+    </view>
+    <view class="quick-grid">
+      <view class="quick-item" wx:for="{{quickActions}}" wx:key="id" bindtap="onQuickActionTap" data-action="{{item.id}}">
+        <view class="quick-icon">{{item.icon}}</view>
+        <text class="quick-title">{{item.title}}</text>
+        <text class="quick-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card service-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">热门服务</text>
+        <text class="section-subtitle">围绕家庭场景做了三类标准服务</text>
+      </view>
+    </view>
+    <view class="service-grid">
+      <view class="service-item service-{{item.theme}}" wx:for="{{serviceCategories}}" wx:key="name" bindtap="onCategoryTap" data-type="{{item.id}}">
+        <view class="service-item-top">
+          <text class="service-icon">{{item.icon}}</text>
+          <text class="service-price">{{item.price}}</text>
+        </view>
+        <text class="service-name">{{item.name}}</text>
+        <text class="service-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card upcoming-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">即将上门</text>
+        <text class="section-subtitle">已为你排好的近期服务安排</text>
+      </view>
+      <text class="section-link" bindtap="onViewOrders">全部订单</text>
+    </view>
+    <view class="upcoming-list">
+      <view class="upcoming-item" wx:for="{{upcomingServices}}" wx:key="orderNo" bindtap="onUpcomingTap" data-orderno="{{item.orderNo}}">
+        <view class="upcoming-time">{{item.dateLabel}}</view>
+        <view class="upcoming-body">
+          <view class="upcoming-main">
+            <text class="upcoming-title">{{item.serviceName}}</text>
+            <text class="upcoming-meta">{{item.address}}</text>
+            <text class="upcoming-meta">服务管家：{{item.providerName}}</text>
+          </view>
+          <view class="upcoming-status upcoming-{{item.statusClass}}">{{item.statusText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card provider-section">
+    <view class="section-head">
+      <view>
+        <text class="section-title">附近优选帮手</text>
+        <text class="section-subtitle">根据服务区域推荐可靠上门管家</text>
+      </view>
+      <text class="section-link" bindtap="onMoreProviders">查看全部</text>
+    </view>
+    <view class="provider-list">
+      <view class="provider-card" wx:for="{{providers}}" wx:key="id" bindtap="onProviderTap" data-id="{{item.id}}">
+        <image class="provider-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="provider-main">
+          <view class="provider-top">
+            <text class="provider-name">{{item.nickname}}</text>
+            <text class="provider-distance">{{item.distance}}</text>
+          </view>
+          <view class="provider-score-row">
+            <rating-star score="{{item.rating}}" size="{{20}}"></rating-star>
+            <text class="provider-score">{{item.rating}}</text>
+          </view>
+          <view class="provider-tags">
+            <text class="provider-tag" wx:for="{{item.serviceTags}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="assurance-card">
+    <view class="assurance-head">
+      <text class="section-title white">上门帮服务保障</text>
+      <text class="assurance-link" bindtap="onMemberTap">查看会员权益</text>
+    </view>
+    <view class="assurance-list">
+      <view class="assurance-item" wx:for="{{assuranceList}}" wx:key="id">
+        <view class="assurance-dot"></view>
+        <view>
+          <text class="assurance-title">{{item.title}}</text>
+          <text class="assurance-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

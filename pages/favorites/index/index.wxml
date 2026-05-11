@@ -1,0 +1,31 @@
+<view class="page-shell favorites-page">
+  <view class="favorites-hero">
+    <text class="favorites-title">常用帮手</text>
+    <text class="favorites-subtitle">收藏后可在预约时直接指定，适合复购使用</text>
+  </view>
+
+  <view class="favorite-item section-card" wx:for="{{favorites}}" wx:key="id" bindtap="onProviderTap" data-id="{{item.id}}">
+    <image class="favorite-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+    <view class="favorite-main">
+      <view class="favorite-top">
+        <text class="favorite-name">{{item.nickname}}</text>
+        <text class="favorite-distance">{{item.distance}}</text>
+      </view>
+      <view class="favorite-rating-row">
+        <rating-star score="{{item.rating}}" size="{{20}}"></rating-star>
+        <text class="favorite-rating">{{item.rating}}</text>
+      </view>
+      <view class="favorite-tags">
+        <text class="favorite-tag" wx:for="{{item.serviceTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+      <text class="favorite-intro">{{item.intro}}</text>
+    </view>
+    <view class="favorite-remove" catchtap="onRemove" data-id="{{item.id}}">移除</view>
+  </view>
+
+  <view class="empty section-card" wx:if="{{favorites.length === 0}}">
+    <text class="empty-icon">⭐</text>
+    <text class="empty-title">还没有收藏帮手</text>
+    <text class="empty-text">去首页或搜索页看看合适的上门帮手。</text>
+  </view>
+</view>

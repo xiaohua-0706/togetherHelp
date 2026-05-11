@@ -1,0 +1,28 @@
+<view class="page-shell address-page">
+  <view class="address-hero">
+    <text class="address-title">常用地址</text>
+    <text class="address-subtitle">服务预约时会优先读取这里的地址信息</text>
+  </view>
+
+  <view class="address-item section-card" wx:for="{{addressList}}" wx:key="id">
+    <view class="address-head">
+      <view>
+        <text class="address-label">{{item.area}} · {{item.community}}</text>
+        <text class="address-detail">{{item.detail}}</text>
+      </view>
+      <text class="address-default" wx:if="{{item.isDefault}}">默认地址</text>
+    </view>
+    <view class="address-actions">
+      <text class="address-action" bindtap="onSetDefault" data-id="{{item.id}}" wx:if="{{!item.isDefault}}">设为默认</text>
+      <text class="address-action" bindtap="onEdit" data-id="{{item.id}}">编辑</text>
+      <text class="address-action address-del" bindtap="onDelete" data-id="{{item.id}}">删除</text>
+    </view>
+  </view>
+
+  <view class="empty section-card" wx:if="{{addressList.length === 0}}">
+    <text class="empty-icon">📍</text>
+    <text class="empty-text">暂无常用地址</text>
+  </view>
+
+  <view class="add-btn" bindtap="onAdd">添加新地址 ({{addressList.length}}/{{maxCount}})</view>
+</view>
