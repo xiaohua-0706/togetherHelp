@@ -19,6 +19,21 @@ Page({
   },
 
   onChooseLocation() {
+    const that = this
+    // 先请求定位授权，再打开地图选点，避免模拟器 timeout
+    wx.authorize({
+      scope: 'scope.userLocation',
+      success: () => {
+        that.openLocationPicker()
+      },
+      fail: () => {
+        // 授权失败也尝试打开，wx.chooseLocation 会自行处理
+        that.openLocationPicker()
+      }
+    })
+  },
+
+  openLocationPicker() {
     wx.chooseLocation({
       success: (res) => {
         const address = res.address || ''
@@ -31,6 +46,31 @@ Page({
             detail: res.name
           }
         })
+        wx.showToast({ title: '已填充', icon: 'success' })
+      },
+      fail: (err) => {
+        const msg = err.errMsg || ''
+        if (msg.indexOf('auth deny') > -1) {
+          wx.showModal({
+            title: '需要位置权限',
+            content: '请在设置中开启位置权限后重试',
+            confirmText: '去设置',
+            success: (res) => {
+              if (res.confirm) {
+                wx.openSetting()
+              }
+            }
+          })
+        } else if (msg.indexOf('cancel') > -1) {
+          wx.showToast({ title: '已取消选择', icon: 'none' })
+        } else {
+          // 模拟器不支持地图选点，给降级提示
+          wx.showModal({
+            title: '提示',
+            content: '当前环境不支持地图选点，请在真机预览中使用，或手动填写地址信息',
+            showCancel: false
+          })
+        }
       }
     })
   },

@@ -1,9 +1,15 @@
 .message-page {
-  gap: 18rpx;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 60rpx;
+}
+
+.message-page > view + view {
+  margin-top: 32rpx;
 }
 
 .message-hero {
-  padding: 8rpx 8rpx 10rpx;
+  padding: 4rpx 8rpx 8rpx;
 }
 
 .message-title {
@@ -15,18 +21,18 @@
 
 .message-subtitle {
   display: block;
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 24rpx;
   color: #73819c;
 }
 
 .message-summary {
-  padding: 24rpx;
+  padding: 32rpx;
 }
 
 .message-summary-value {
   display: block;
-  font-size: 48rpx;
+  font-size: 52rpx;
   font-weight: 700;
   color: #18213d;
 }
@@ -34,24 +40,25 @@
 .message-summary-label,
 .message-summary-desc {
   display: block;
-  margin-top: 8rpx;
+  margin-top: 10rpx;
   font-size: 24rpx;
   color: #7d8aa6;
 }
 
 .msg-item {
   display: flex;
-  gap: 16rpx;
-  padding: 22rpx;
+  padding: 28rpx 26rpx;
 }
 
 .msg-badge {
-  min-width: 72rpx;
-  height: 44rpx;
+  min-width: 76rpx;
+  height: 46rpx;
   border-radius: 14rpx;
   font-size: 22rpx;
-  line-height: 44rpx;
+  line-height: 46rpx;
   text-align: center;
+  margin-right: 18rpx;
+  flex-shrink: 0;
 }
 
 .msg-order,
@@ -70,12 +77,13 @@
   color: #6f7d98;
 }
 
-.msg-content { flex: 1; }
+.msg-content {
+  flex: 1;
+}
 
 .msg-head {
   display: flex;
   justify-content: space-between;
-  gap: 12rpx;
 }
 
 .msg-title {
@@ -86,7 +94,7 @@
 
 .msg-desc {
   display: block;
-  margin-top: 10rpx;
+  margin-top: 12rpx;
   font-size: 24rpx;
   color: #6f7d98;
   line-height: 1.6;
@@ -95,14 +103,18 @@
 .msg-time {
   font-size: 22rpx;
   color: #9ca8c0;
+  margin-left: 12rpx;
+  flex-shrink: 0;
 }
 
 .msg-dot {
   align-self: center;
-  width: 12rpx;
-  height: 12rpx;
-  border-radius: 6rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 7rpx;
   background: #ff6b76;
+  margin-left: 14rpx;
+  flex-shrink: 0;
 }
 
 .empty {
@@ -110,4 +122,7 @@
   text-align: center;
 }
 
-.empty-text { font-size: 28rpx; color: #8d9ab3; }
+.empty-text {
+  font-size: 28rpx;
+  color: #8d9ab3;
+}

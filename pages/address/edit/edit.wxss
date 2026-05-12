@@ -1,9 +1,15 @@
 .address-edit-page {
-  gap: 18rpx;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 60rpx;
+}
+
+.address-edit-page > view + view {
+  margin-top: 32rpx;
 }
 
 .address-edit-hero {
-  padding: 8rpx 8rpx 10rpx;
+  padding: 4rpx 8rpx 8rpx;
 }
 
 .address-edit-title {
@@ -15,26 +21,28 @@
 
 .address-edit-subtitle {
   display: block;
-  margin-top: 12rpx;
+  margin-top: 16rpx;
   font-size: 24rpx;
   color: #73819c;
 }
 
 .form-section {
-  padding: 26rpx;
+  padding: 32rpx 28rpx;
 }
 
 .form-item {
   display: flex;
   align-items: center;
-  min-height: 88rpx;
+  min-height: 92rpx;
   border-top: 1rpx solid rgba(208, 221, 248, 0.8);
 }
 
-.form-item:first-child { border-top: none; }
+.form-item:first-child {
+  border-top: none;
+}
 
 .form-label {
-  width: 168rpx;
+  width: 180rpx;
   font-size: 26rpx;
   color: #5f6f8f;
 }
@@ -48,13 +56,13 @@
 }
 
 .location-btn {
-  height: 84rpx;
+  height: 88rpx;
   border-radius: 24rpx;
   background: rgba(63, 120, 255, 0.1);
   color: #3f78ff;
   font-size: 28rpx;
   font-weight: 600;
-  line-height: 84rpx;
+  line-height: 88rpx;
   text-align: center;
 }
 

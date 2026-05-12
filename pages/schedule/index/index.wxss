@@ -1,27 +1,35 @@
 .schedule-page {
-  gap: 24rpx;
-  padding-bottom: 140rpx;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 160rpx;
+}
+
+.schedule-page > view + view {
+  margin-top: 32rpx;
 }
 
 .schedule-summary {
   display: flex;
   align-items: stretch;
-  padding: 16rpx 0;
+  padding: 20rpx 0;
 }
 
 .summary-item {
   flex: 1;
-  min-height: 132rpx;
+  min-height: 140rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10rpx;
+}
+
+.summary-item .summary-value + .summary-label {
+  margin-top: 10rpx;
 }
 
 .summary-divider {
   width: 1rpx;
-  margin: 20rpx 0;
+  margin: 22rpx 0;
   background: rgba(208, 221, 248, 0.9);
 }
 
@@ -38,7 +46,7 @@
 
 .calendar-card,
 .agenda-card {
-  padding: 26rpx;
+  padding: 32rpx 28rpx;
 }
 
 .calendar-head {
@@ -48,13 +56,13 @@
 }
 
 .calendar-nav {
-  width: 60rpx;
-  height: 60rpx;
-  border-radius: 18rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 20rpx;
   background: rgba(63, 120, 255, 0.1);
   color: #3f78ff;
   font-size: 34rpx;
-  line-height: 60rpx;
+  line-height: 64rpx;
   text-align: center;
 }
 
@@ -66,7 +74,7 @@
 
 .week-row {
   display: flex;
-  margin-top: 22rpx;
+  margin-top: 26rpx;
 }
 
 .week-item {
@@ -79,13 +87,13 @@
 .calendar-grid {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 14rpx;
+  margin-top: 16rpx;
 }
 
 .day-cell {
   position: relative;
   width: 14.2857%;
-  height: 96rpx;
+  height: 100rpx;
   border-radius: 22rpx;
   display: flex;
   flex-direction: column;
@@ -115,7 +123,7 @@
 .day-dot {
   width: 10rpx;
   height: 10rpx;
-  margin-top: 10rpx;
+  margin-top: 8rpx;
   border-radius: 5rpx;
   background: #3f78ff;
 }
@@ -158,7 +166,7 @@
 
 .agenda-empty-desc {
   display: block;
-  margin-top: 10rpx;
+  margin-top: 12rpx;
   font-size: 24rpx;
   color: #7d8aa6;
 }
@@ -166,25 +174,30 @@
 .agenda-list {
   display: flex;
   flex-direction: column;
-  gap: 16rpx;
 }
 
 .agenda-item {
   display: flex;
-  gap: 16rpx;
-  padding: 20rpx;
+  padding: 24rpx 20rpx;
   border-radius: 24rpx;
   background: linear-gradient(180deg, #f9fbff 0%, #f4f8ff 100%);
+  margin-bottom: 16rpx;
+}
+
+.agenda-item:last-child {
+  margin-bottom: 0;
 }
 
 .agenda-time {
-  width: 96rpx;
+  width: 100rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   border-radius: 20rpx;
   background: rgba(63, 120, 255, 0.1);
+  margin-right: 18rpx;
+  flex-shrink: 0;
 }
 
 .agenda-time-main {
@@ -212,7 +225,7 @@
 
 .agenda-meta {
   display: block;
-  margin-top: 8rpx;
+  margin-top: 10rpx;
   font-size: 24rpx;
   color: #73819c;
 }
@@ -225,6 +238,8 @@
   border-radius: 16rpx;
   font-size: 22rpx;
   font-weight: 600;
+  margin-left: 14rpx;
+  flex-shrink: 0;
 }
 
 .agenda-blue {
@@ -245,14 +260,14 @@
 .create-btn {
   position: fixed;
   right: 30rpx;
-  bottom: calc(36rpx + env(safe-area-inset-bottom));
-  width: 96rpx;
-  height: 96rpx;
-  border-radius: 48rpx;
+  bottom: calc(40rpx + env(safe-area-inset-bottom));
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
   background: linear-gradient(135deg, #4b85ff 0%, #2f64f4 100%);
   color: #ffffff;
   font-size: 52rpx;
-  line-height: 96rpx;
+  line-height: 100rpx;
   text-align: center;
   box-shadow: 0 16rpx 30rpx rgba(63, 120, 255, 0.24);
 }

@@ -55,22 +55,10 @@ swiper-item {
 }
 
 .section-card {
-  position: relative;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1rpx solid rgba(208, 221, 248, 0.72);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1rpx solid rgba(208, 221, 248, 0.55);
   border-radius: 28rpx;
-  box-shadow: 0 16rpx 48rpx rgba(53, 92, 170, 0.08);
-}
-
-.section-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2rpx;
-  background: linear-gradient(90deg, rgba(63, 120, 255, 0.22), rgba(63, 120, 255, 0));
-  border-radius: 28rpx 28rpx 0 0;
+  box-shadow: 0 16rpx 48rpx rgba(53, 92, 170, 0.06);
 }
 
 .section-title {
